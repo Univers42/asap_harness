@@ -52,7 +52,8 @@ jobs:
 
       - name: Validate skills with skills-ref
         run: |
-          python3 -m pip install --quiet pipx
+          python3 -m venv "$RUNNER_TEMP/skills-ref"
+          "$RUNNER_TEMP/skills-ref/bin/pip" install --quiet skills-ref==0.1.1
           for dir in skills/*/; do
-            pipx run --spec skills-ref==0.1.1 skills-ref validate "$dir"
+            "$RUNNER_TEMP/skills-ref/bin/agentskills" validate "$dir"
           done
