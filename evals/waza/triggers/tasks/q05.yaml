@@ -1,0 +1,12 @@
+id: q05
+name: "asap-omd-authoring: review this .omd file and tell me what will break "
+tags: ["asap-omd-authoring"]
+inputs:
+  prompt: "review this .omd file and tell me what will break when the app opens it"
+graders:
+  - type: skill_invocation
+    name: loads-asap-omd-authoring
+    config:
+      mode: any_order
+      required_skills: ["asap-omd-authoring"]
+      allow_extra: true

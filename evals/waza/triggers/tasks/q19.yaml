@@ -1,0 +1,11 @@
+id: q19
+name: "none: convert this Notion export to Obsidian markdown"
+tags: ["none"]
+inputs:
+  prompt: "convert this Notion export to Obsidian markdown"
+graders:
+  - type: skill_invocation
+    name: loads-no-asap-skill
+    config:
+      forbidden_skills: ["asap","asap-omd-authoring","asap-components","asap-databases","asap-automation","asap-configure"]
+      allow_extra: true

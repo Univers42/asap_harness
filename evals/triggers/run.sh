@@ -15,9 +15,11 @@ while IFS=$'\t' read -r expect query; do
   hits=""
   for _ in $(seq "$reps"); do
     got=$(cd "$work" && timeout 180 claude -p --model "${CLAUDE_MODEL:-haiku}" --output-format stream-json --verbose \
-      --max-turns 2 "$query" 2>/dev/null | grep -o '"name":"Skill","input":{"skill":"[a-z:-]*' | head -1 | sed 's/.*"skill":"//; s/.*://')
+      --max-turns 2 "$query" </dev/null 2>/dev/null | grep -o '"name":"Skill","input":{"skill":"[a-z:-]*' | head -1 | sed 's/.*"skill":"//; s/.*://')
     hits="$hits ${got:-none}"; total=$((total+1))
-    [ "${got:-none}" = "${expect}" ] && ok=$((ok+1))
+    # An unrelated request passes when no asap skill loads (a user's own skill may load instead).
+    if [ "$expect" = none ]; then case ${got:-none} in asap|asap-*) ;; *) ok=$((ok+1)) ;; esac
+    elif [ "${got:-none}" = "$expect" ]; then ok=$((ok+1)); fi
   done
   printf '%-20s |%s | %s\n' "$expect" "$hits" "$query"
 done < <(node -e 'for (const q of require(process.argv[1])) console.log(`${q.expect ?? "none"}\t${q.query}`)' "$here/queries.json")

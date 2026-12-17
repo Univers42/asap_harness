@@ -1,0 +1,10 @@
+id: k07-toggle
+name: "k07-toggle"
+tags: ["asap-components"]
+inputs:
+  prompt: "How do I write a collapsible (toggle) section in an ASAP .omd page file? Show the exact syntax. Answer in plain text; do not create files."
+graders:
+  - type: text
+    name: states-the-fact
+    config:
+      regex_match: ["\\[>\\]"]

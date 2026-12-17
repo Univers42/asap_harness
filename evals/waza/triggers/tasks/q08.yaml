@@ -1,0 +1,12 @@
+id: q08
+name: "asap-databases: set up a task tracker in ASAP with a board view an"
+tags: ["asap-databases"]
+inputs:
+  prompt: "set up a task tracker in ASAP with a board view and a due-date timeline"
+graders:
+  - type: skill_invocation
+    name: loads-asap-databases
+    config:
+      mode: any_order
+      required_skills: ["asap-databases"]
+      allow_extra: true

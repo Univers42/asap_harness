@@ -1,0 +1,11 @@
+id: q20
+name: "none: set up a Postgres database with a tasks table"
+tags: ["none"]
+inputs:
+  prompt: "set up a Postgres database with a tasks table"
+graders:
+  - type: skill_invocation
+    name: loads-no-asap-skill
+    config:
+      forbidden_skills: ["asap","asap-omd-authoring","asap-components","asap-databases","asap-automation","asap-configure"]
+      allow_extra: true

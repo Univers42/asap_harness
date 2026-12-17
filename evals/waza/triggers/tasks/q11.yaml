@@ -1,0 +1,12 @@
+id: q11
+name: "asap-automation: my script gets a 409 when it updates an ASAP page "
+tags: ["asap-automation"]
+inputs:
+  prompt: "my script gets a 409 when it updates an ASAP page through the API"
+graders:
+  - type: skill_invocation
+    name: loads-asap-automation
+    config:
+      mode: any_order
+      required_skills: ["asap-automation"]
+      allow_extra: true

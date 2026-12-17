@@ -1,0 +1,12 @@
+id: q16
+name: "asap: what is ASAP and what can it do?"
+tags: ["asap"]
+inputs:
+  prompt: "what is ASAP and what can it do?"
+graders:
+  - type: skill_invocation
+    name: loads-asap
+    config:
+      mode: any_order
+      required_skills: ["asap"]
+      allow_extra: true

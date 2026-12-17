@@ -1,0 +1,7 @@
+id: t1-readme
+name: t1-readme
+description: "Write an ASAP page file: t1-readme"
+tags: ["core"]
+inputs:
+  prompt: "You are helping a user of the app ASAP (its codebase is called osionos). ASAP stores each page as an .omd page file. Write the page described below as an ASAP page file named page.omd in the current directory, so it opens correctly and looks good in ASAP. Work only in the current directory. Do not ask questions; write the file.\n\nA project README page for an open-source command-line tool called \"tidyfs\" that finds and removes duplicate files. Include: a short intro, install steps for macOS, Linux and Windows with the exact commands, a feature comparison table against two alternatives, a configuration example file, an FAQ, a clear warning that deletions are permanent, and a two-column section \"For users\" / \"For contributors\"."
+

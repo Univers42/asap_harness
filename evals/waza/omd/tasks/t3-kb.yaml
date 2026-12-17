@@ -1,0 +1,7 @@
+id: t3-kb
+name: t3-kb
+description: "Write an ASAP page file: t3-kb"
+tags: ["core"]
+inputs:
+  prompt: "You are helping a user of the app ASAP (its codebase is called osionos). ASAP stores each page as an .omd page file. Write the page described below as an ASAP page file named page.omd in the current directory, so it opens correctly and looks good in ASAP. Work only in the current directory. Do not ask questions; write the file.\n\nA study-wiki article explaining the quadratic formula. Include: the formula displayed as a proper math block, a worked example, a short Python function that solves a quadratic, a \"common mistakes\" list where some mistakes have nested sub-points, a quotation from a textbook with its attribution on its own line, and a diagram image with a caption (use https://example.com/parabola.png)."
+

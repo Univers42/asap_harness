@@ -1,0 +1,7 @@
+id: t2-meeting
+name: t2-meeting
+description: "Write an ASAP page file: t2-meeting"
+tags: ["core"]
+inputs:
+  prompt: "You are helping a user of the app ASAP (its codebase is called osionos). ASAP stores each page as an .omd page file. Write the page described below as an ASAP page file named page.omd in the current directory, so it opens correctly and looks good in ASAP. Work only in the current directory. Do not ask questions; write the file.\n\nNotes for the weekly product sync held on 2026-12-14. Include: attendees, the agenda, the decisions taken, action items with an owner each that can be ticked off, a highlighted risks box, a budget line that says the design tool costs $1,200 per year and the analytics tool $850 per year, and the raw unedited notes hidden in a collapsible section."
+

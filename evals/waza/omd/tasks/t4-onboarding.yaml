@@ -1,0 +1,7 @@
+id: t4-onboarding
+name: t4-onboarding
+description: "Write an ASAP page file: t4-onboarding"
+tags: ["held-out"]
+inputs:
+  prompt: "You are helping a user of the app ASAP (its codebase is called osionos). ASAP stores each page as an .omd page file. Write the page described below as an ASAP page file named page.omd in the current directory, so it opens correctly and looks good in ASAP. Work only in the current directory. Do not ask questions; write the file.\n\nAn onboarding guide for a new support engineer joining a 12-person team. Include: a welcome note, a first-week checklist the new person can tick off, the people to meet with their role, the tools they need access to, how the team handles an urgent ticket as numbered steps with the exact escalation command `/page oncall`, answers to five common questions that stay collapsed until opened, and where to go next."
+

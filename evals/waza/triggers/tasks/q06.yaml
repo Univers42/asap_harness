@@ -1,0 +1,12 @@
+id: q06
+name: "asap-components: in ASAP, should I use a callout or a toggle for an"
+tags: ["asap-components"]
+inputs:
+  prompt: "in ASAP, should I use a callout or a toggle for an FAQ section?"
+graders:
+  - type: skill_invocation
+    name: loads-asap-components
+    config:
+      mode: any_order
+      required_skills: ["asap-components"]
+      allow_extra: true

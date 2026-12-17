@@ -1,0 +1,12 @@
+id: q12
+name: "asap-automation: can a script add pages to ASAP Local while the app"
+tags: ["asap-automation"]
+inputs:
+  prompt: "can a script add pages to ASAP Local while the app is open?"
+graders:
+  - type: skill_invocation
+    name: loads-asap-automation
+    config:
+      mode: any_order
+      required_skills: ["asap-automation"]
+      allow_extra: true

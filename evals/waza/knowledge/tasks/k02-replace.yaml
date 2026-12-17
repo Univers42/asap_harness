@@ -1,0 +1,10 @@
+id: k02-replace
+name: "k02-replace"
+tags: ["asap-automation"]
+inputs:
+  prompt: "Using the ASAP (osionos) stdio MCP server with a personal access token, can my agent replace the whole content of an existing page? Answer and explain the safe way to add text. Answer in plain text; do not create files."
+graders:
+  - type: text
+    name: states-the-fact
+    config:
+      regex_match: ["(?i)contentVersion|baseVersion","(?i)append"]

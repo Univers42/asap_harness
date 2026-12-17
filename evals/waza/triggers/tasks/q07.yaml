@@ -1,0 +1,12 @@
+id: q07
+name: "asap-components: how do I put three cards side by side on an ASAP p"
+tags: ["asap-components"]
+inputs:
+  prompt: "how do I put three cards side by side on an ASAP page"
+graders:
+  - type: skill_invocation
+    name: loads-asap-components
+    config:
+      mode: any_order
+      required_skills: ["asap-components"]
+      allow_extra: true

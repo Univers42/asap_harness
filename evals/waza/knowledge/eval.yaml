@@ -1,0 +1,22 @@
+# Waza eval: do the skills make an agent's answers about ASAP correct?
+# Ten questions with one checkable fact each, verified in osionos develop 78365f49f. Run with
+# --baseline to compare with no skills: waza run evals/waza/knowledge/eval.yaml --baseline
+# Caveat: a regex on the answer proves the fact was stated, not that the whole answer is right.
+name: asap-knowledge-eval
+description: Ten ASAP questions across all six skills, each graded on one fact the skill states.
+schemaVersion: "2.0"
+scenario: asap-knowledge
+version: "1.0"
+config:
+  executor: copilot-sdk
+  model: auto
+  trials_per_task: 1
+  timeout_seconds: 300
+  parallel: false
+  skill_directories: ["../../../skills"]
+metrics:
+  - name: answer_correct
+    weight: 1
+    threshold: 0.8
+tasks:
+  - "tasks/*.yaml"

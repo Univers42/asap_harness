@@ -1,0 +1,10 @@
+id: k10-price
+name: "k10-price"
+tags: ["asap-omd-authoring"]
+inputs:
+  prompt: "In an ASAP .omd page, I wrote: The design tool costs $1,200 and the analytics tool $850. Will that render correctly? What should I write instead? Answer in plain text; do not create files."
+graders:
+  - type: text
+    name: states-the-fact
+    config:
+      regex_match: ["(?i)math|formula|latex|katex"]

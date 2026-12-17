@@ -27,8 +27,7 @@ It has three layers, each loaded only when needed:
 
 ## Install
 
-Each command below installed the six skills from a local clone on 2026-12-17. The same commands with
-`Univers42/asap_harness` in place of the path are the published form.
+Each command below installed the six skills from this GitHub repository on 2026-12-17.
 
 | Agent | Command |
 | --- | --- |
@@ -74,7 +73,10 @@ the real codec.
 
 On five page-writing tasks across five AI CLIs, pages written without the harness passed the real
 osionos codec 2 times in 12. With the skills, 29 of 29 passed, including the 11 runs of the two tasks
-written after the skill. Method, every run and the limits: [evals/README.md](evals/README.md).
+written after the skill. Run again through Microsoft's [Waza](https://github.com/microsoft/waza) on
+the Copilot SDK, the skills took page files from 0/5 to 5/5 and answers to ASAP questions from 4/10 to
+10/10, and Copilot loaded the right skill for 22 of 22 requests. Method, every run and the limits:
+[evals/README.md](evals/README.md).
 
 ## What it does not do
 

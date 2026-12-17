@@ -1,0 +1,12 @@
+id: q03
+name: "asap-omd-authoring: my osionos page lost its title after I edited the "
+tags: ["asap-omd-authoring"]
+inputs:
+  prompt: "my osionos page lost its title after I edited the front matter by hand, why?"
+graders:
+  - type: skill_invocation
+    name: loads-asap-omd-authoring
+    config:
+      mode: any_order
+      required_skills: ["asap-omd-authoring"]
+      allow_extra: true

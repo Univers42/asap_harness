@@ -1,0 +1,10 @@
+id: k05-flags
+name: "k05-flags"
+tags: ["asap-configure"]
+inputs:
+  prompt: "Which ASAP osio.* feature flags cannot be switched on with a URL or localStorage override in a production build? Answer in plain text; do not create files."
+graders:
+  - type: text
+    name: states-the-fact
+    config:
+      regex_match: ["osio\\.layout\\.modes","osio\\.profile\\.page"]

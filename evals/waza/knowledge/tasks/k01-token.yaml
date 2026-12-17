@@ -1,0 +1,10 @@
+id: k01-token
+name: "k01-token"
+tags: ["asap-automation"]
+inputs:
+  prompt: "My script will talk to my hosted ASAP instance through its stdio MCP server. What kind of token do I need, what does it start with, and where in ASAP do I create it? Answer in plain text; do not create files."
+graders:
+  - type: text
+    name: states-the-fact
+    config:
+      regex_match: ["osio_pat_","(?i)developer"]

@@ -1,0 +1,12 @@
+id: q09
+name: "asap-databases: write an osionos formula that shows how many days "
+tags: ["asap-databases"]
+inputs:
+  prompt: "write an osionos formula that shows how many days are left until the due date"
+graders:
+  - type: skill_invocation
+    name: loads-asap-databases
+    config:
+      mode: any_order
+      required_skills: ["asap-databases"]
+      allow_extra: true

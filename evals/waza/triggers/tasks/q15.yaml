@@ -1,0 +1,12 @@
+id: q15
+name: "asap-configure: self-host the ASAP stack with docker compose"
+tags: ["asap-configure"]
+inputs:
+  prompt: "self-host the ASAP stack with docker compose"
+graders:
+  - type: skill_invocation
+    name: loads-asap-configure
+    config:
+      mode: any_order
+      required_skills: ["asap-configure"]
+      allow_extra: true

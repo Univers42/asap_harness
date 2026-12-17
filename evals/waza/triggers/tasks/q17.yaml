@@ -1,0 +1,12 @@
+id: q17
+name: "asap: where is the launcher in osionos and what are its "
+tags: ["asap"]
+inputs:
+  prompt: "where is the launcher in osionos and what are its prefix modes"
+graders:
+  - type: skill_invocation
+    name: loads-asap
+    config:
+      mode: any_order
+      required_skills: ["asap"]
+      allow_extra: true

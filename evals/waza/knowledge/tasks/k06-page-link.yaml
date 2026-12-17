@@ -1,0 +1,10 @@
+id: k06-page-link
+name: "k06-page-link"
+tags: ["asap-components"]
+inputs:
+  prompt: "In an ASAP .omd page file, how do I link to another existing page so the link survives a rename? Answer in plain text; do not create files."
+graders:
+  - type: text
+    name: states-the-fact
+    config:
+      regex_match: ["\\[\\[page:"]

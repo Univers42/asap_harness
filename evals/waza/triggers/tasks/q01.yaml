@@ -1,0 +1,12 @@
+id: q01
+name: "asap-omd-authoring: Write a README page for our ASAP workspace describ"
+tags: ["asap-omd-authoring"]
+inputs:
+  prompt: "Write a README page for our ASAP workspace describing the Atlas CLI project"
+graders:
+  - type: skill_invocation
+    name: loads-asap-omd-authoring
+    config:
+      mode: any_order
+      required_skills: ["asap-omd-authoring"]
+      allow_extra: true

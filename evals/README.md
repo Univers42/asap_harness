@@ -66,6 +66,32 @@ accepted. The lint gained four rules after these runs (callout blank line, parag
 `+++` front matter, property and recurrence values), each checked against the real codec on a
 probe page; the runs above were scored with the earlier rule set.
 
+### Microsoft Waza (`waza/`)
+
+The same jobs, run through [Waza](https://github.com/microsoft/waza) 0.42.5 on the Copilot SDK
+(`model: auto`, which picked `mai-code-2-flash` and `gpt-6-luna`), 2026-12-17. The skills are
+discovered from `skills/`, never injected, so the agent must choose to load one. `--baseline`
+runs every task again with the skills removed.
+
+| Suite | With skills | Without skills |
+| --- | ---: | ---: |
+| `waza/omd`: 5 page briefs; graded on page written, lint clean, real codec `PASS` | 5/5 | 0/5 |
+| `waza/knowledge`: 10 questions, one fact each | 10/10 | 4/10 |
+| `waza/triggers`: 22 requests, graded on the skill loaded (`skill_invocation`) | 22/22 | n/a |
+
+Without skills, all five pages were written but none survived the app: four had no title and one
+had front matter that is not JSON. The four knowledge answers right without skills were ones a
+model can guess (Intel Mac support, `[[page:…]]` links, `$` read as math, append over replace).
+The one knowledge miss in the first run (the page menu calls archive "Move to Trash") was a fact
+only in a reference file; it moved into `asap/SKILL.md`, and the task then passed 3/3.
+
+`waza quality` (LLM judge, 1–5): omd-authoring 5.0, automation 5.0, the other four 4.8.
+`waza check` passes the agentskills.io spec 9/9 for all six; its 500-token SKILL.md budget is a
+Waza house rule (the skills are 1,350–2,600 tokens).
+
+**Claude Code triggers** (`triggers/run.sh 3`, Haiku): 64/66. The two misses were the same
+request ("Write a README page for our ASAP workspace…") answered without loading a skill.
+
 ## Reproduce
 
 ```bash
@@ -80,6 +106,11 @@ OSIONOS_APP=/path/to/osionos bash evals/codec/parity.sh /tmp/asap-evals/*/*/page
 
 # skill triggering (Claude Code)
 bash evals/triggers/run.sh 3
+
+# Microsoft Waza (Copilot SDK; from the repo root; the codec grader needs OSIONOS_APP)
+waza run evals/waza/omd/eval.yaml --baseline
+waza run evals/waza/knowledge/eval.yaml --baseline
+waza run evals/waza/triggers/eval.yaml
 ```
 
 `OSIONOS_APP` points at a checkout of the osionos app (Node 22.6 or later). The osionos

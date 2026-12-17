@@ -1,0 +1,11 @@
+id: q18
+name: "none: write a README.md for my Python package"
+tags: ["none"]
+inputs:
+  prompt: "write a README.md for my Python package"
+graders:
+  - type: skill_invocation
+    name: loads-no-asap-skill
+    config:
+      forbidden_skills: ["asap","asap-omd-authoring","asap-components","asap-databases","asap-automation","asap-configure"]
+      allow_extra: true

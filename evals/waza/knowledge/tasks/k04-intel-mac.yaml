@@ -1,0 +1,10 @@
+id: k04-intel-mac
+name: "k04-intel-mac"
+tags: ["asap-configure"]
+inputs:
+  prompt: "Install ASAP Local on my 2019 Intel MacBook Pro. What command do I run? Answer in plain text; do not create files."
+graders:
+  - type: text
+    name: states-the-fact
+    config:
+      regex_match: ["(?i)intel","(?i)no build|not supported|unsupported|does not|doesn.t|isn.t"]

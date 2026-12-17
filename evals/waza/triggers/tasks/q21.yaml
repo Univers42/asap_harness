@@ -1,0 +1,11 @@
+id: q21
+name: "none: write a Jekyll blog post with YAML front matter"
+tags: ["none"]
+inputs:
+  prompt: "write a Jekyll blog post with YAML front matter"
+graders:
+  - type: skill_invocation
+    name: loads-no-asap-skill
+    config:
+      forbidden_skills: ["asap","asap-omd-authoring","asap-components","asap-databases","asap-automation","asap-configure"]
+      allow_extra: true

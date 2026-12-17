@@ -1,0 +1,12 @@
+id: q14
+name: "asap-configure: make a custom dark theme for ASAP with a teal acce"
+tags: ["asap-configure"]
+inputs:
+  prompt: "make a custom dark theme for ASAP with a teal accent"
+graders:
+  - type: skill_invocation
+    name: loads-asap-configure
+    config:
+      mode: any_order
+      required_skills: ["asap-configure"]
+      allow_extra: true

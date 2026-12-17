@@ -1,0 +1,41 @@
+# Waza eval: does an agent write ASAP .omd page files that the app reads intact?
+# The skill is discovered from ../../../skills, not injected: the agent must choose to load it.
+# Run: waza run evals/waza/omd/eval.yaml --baseline   (with skills vs without; needs Copilot auth)
+# Caveat: the codec grader needs OSIONOS_APP (an osionos app checkout); without it it fails, so
+# a run without OSIONOS_APP reports codec 0 by construction, never a false pass.
+name: asap-omd-authoring-eval
+description: Writes ASAP page files for five briefs (two held out from the skill's authoring) and grades them with the harness lint and the real osionos codec.
+skill: asap-omd-authoring
+schemaVersion: "1.0"
+version: "1.0"
+config:
+  executor: copilot-sdk
+  model: auto
+  trials_per_task: 1
+  timeout_seconds: 600
+  parallel: false
+  inject_skill_body: false
+  skill_directories: ["../../../skills"]
+metrics:
+  - name: page_survives_app
+    weight: 1
+    threshold: 0.8
+graders:
+  - type: file
+    name: page-written
+    config:
+      must_exist: ["page.omd"]
+  - type: program
+    name: lint-clean
+    config:
+      command: bash
+      args: ["evals/waza/graders/omd-lint.sh"]
+      timeout: 60
+  - type: program
+    name: codec-pass
+    config:
+      command: bash
+      args: ["evals/waza/graders/omd-codec.sh"]
+      timeout: 180
+tasks:
+  - "tasks/*.yaml"

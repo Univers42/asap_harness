@@ -1,0 +1,23 @@
+# Waza eval: from its description alone, does the agent load the right ASAP skill?
+# All six skills sit in ../../../skills; each task requires one (or, for unrelated requests, none).
+# Graded on Copilot SDK SkillInvoked events. Run from the repo root: waza run evals/waza/triggers/eval.yaml
+# Caveat: one trial per request by default; an answer given without loading a skill is a miss even
+# when it was right, and Copilot's skill selection may differ from other agents'.
+name: asap-triggers-eval
+description: Twenty-two requests (17 ASAP jobs across six skills, 5 unrelated) graded on which skill the agent loads.
+schemaVersion: "2.0"
+scenario: asap-triggers
+version: "1.0"
+config:
+  executor: copilot-sdk
+  model: auto
+  trials_per_task: 1
+  timeout_seconds: 300
+  parallel: false
+  skill_directories: ["../../../skills"]
+metrics:
+  - name: trigger_accuracy
+    weight: 1
+    threshold: 0.8
+tasks:
+  - "tasks/*.yaml"

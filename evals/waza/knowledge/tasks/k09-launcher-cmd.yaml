@@ -1,0 +1,10 @@
+id: k09-launcher-cmd
+name: "k09-launcher-cmd"
+tags: ["asap"]
+inputs:
+  prompt: "In the ASAP launcher, which prefix character lists commands? Answer in plain text; do not create files."
+graders:
+  - type: text
+    name: states-the-fact
+    config:
+      regex_match: ["(?:^|[^\\w])>(?:[^\\w]|$)|`>`"]

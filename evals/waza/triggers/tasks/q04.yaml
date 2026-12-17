@@ -1,0 +1,12 @@
+id: q04
+name: "asap-omd-authoring: draft meeting notes for tomorrow's sync as an ASAP"
+tags: ["asap-omd-authoring"]
+inputs:
+  prompt: "draft meeting notes for tomorrow's sync as an ASAP page"
+graders:
+  - type: skill_invocation
+    name: loads-asap-omd-authoring
+    config:
+      mode: any_order
+      required_skills: ["asap-omd-authoring"]
+      allow_extra: true

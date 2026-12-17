@@ -1,0 +1,12 @@
+id: q13
+name: "asap-configure: install ASAP Local on my Windows laptop"
+tags: ["asap-configure"]
+inputs:
+  prompt: "install ASAP Local on my Windows laptop"
+graders:
+  - type: skill_invocation
+    name: loads-asap-configure
+    config:
+      mode: any_order
+      required_skills: ["asap-configure"]
+      allow_extra: true

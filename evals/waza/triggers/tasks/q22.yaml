@@ -1,0 +1,11 @@
+id: q22
+name: "none: install Docker on Ubuntu"
+tags: ["none"]
+inputs:
+  prompt: "install Docker on Ubuntu"
+graders:
+  - type: skill_invocation
+    name: loads-no-asap-skill
+    config:
+      forbidden_skills: ["asap","asap-omd-authoring","asap-components","asap-databases","asap-automation","asap-configure"]
+      allow_extra: true

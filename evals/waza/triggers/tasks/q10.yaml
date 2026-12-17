@@ -1,0 +1,12 @@
+id: q10
+name: "asap-automation: connect Claude to my ASAP workspace through MCP so"
+tags: ["asap-automation"]
+inputs:
+  prompt: "connect Claude to my ASAP workspace through MCP so it can create pages"
+graders:
+  - type: skill_invocation
+    name: loads-asap-automation
+    config:
+      mode: any_order
+      required_skills: ["asap-automation"]
+      allow_extra: true

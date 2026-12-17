@@ -1,0 +1,10 @@
+id: k03-db-from-file
+name: "k03-db-from-file"
+tags: ["asap-databases"]
+inputs:
+  prompt: "Can I create a new ASAP database just by writing an .omd page file in my ASAP Local folder? If not, how do I show my own tasks on such a page? Answer in plain text; do not create files."
+graders:
+  - type: text
+    name: states-the-fact
+    config:
+      regex_match: ["(?i)cannot|can.t|not possible|no[,.]","sys:my-tasks"]

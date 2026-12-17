@@ -1,0 +1,12 @@
+id: q02
+name: "asap-omd-authoring: turn this markdown file into an .omd page I can dr"
+tags: ["asap-omd-authoring"]
+inputs:
+  prompt: "turn this markdown file into an .omd page I can drop into my ASAP Local folder"
+graders:
+  - type: skill_invocation
+    name: loads-asap-omd-authoring
+    config:
+      mode: any_order
+      required_skills: ["asap-omd-authoring"]
+      allow_extra: true

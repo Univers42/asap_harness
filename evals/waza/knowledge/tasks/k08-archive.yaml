@@ -1,0 +1,10 @@
+id: k08-archive
+name: "k08-archive"
+tags: ["asap"]
+inputs:
+  prompt: "In ASAP, what is the page menu action that archives a page (so it can be restored), and how is it labelled? Answer in plain text; do not create files."
+graders:
+  - type: text
+    name: states-the-fact
+    config:
+      regex_match: ["(?i)move to trash"]
