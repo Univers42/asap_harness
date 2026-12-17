@@ -1,0 +1,14 @@
+{
+  "name": "asap-harness",
+  "description": "Agent skills and routing index for ASAP (osionos).",
+  "owner": {
+    "name": "Univers42"
+  },
+  "plugins": [
+    {
+      "name": "asap",
+      "source": "./",
+      "description": "Agent skills and routing index for ASAP (osionos): authoring .omd pages, blocks, databases, automation, and configuration."
+    }
+  ]
+}

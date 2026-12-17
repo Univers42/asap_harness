@@ -1,0 +1,50 @@
+---
+icon: "🗓️"
+properties: [{"key":"date","label":"Date","type":"date","value":"2026-12-14"},{"key":"attendees","label":"Attendees","type":"multi_select","value":["Ada","Bram","Chen","Dana"]},{"key":"status","label":"Status","type":"select","value":"Final"}]
+title: "Product sync, 14 December 2026"
+---
+
+Weekly sync of the Atlas product team. Goal of this meeting: agree on the onboarding pilot and on next year's tool budget.
+
+## Agenda
+
+1. Onboarding pilot: scope and start date (Ada).
+
+1. Tool budget for next year (Chen).
+
+1. Open questions from support (Dana).
+
+## Decisions
+
+> [!success] Agreed
+> - The onboarding pilot starts on 5 January with 10% of new workspaces.
+> - Both tool subscriptions are renewed for one more year.
+
+## Action items
+
+- [ ] Ada: share the revised invite screen before 16 December.
+
+- [ ] Bram: fix the duplicate setup events and add a test before 17 December.
+
+- [ ] Chen: send both renewal orders to finance before 19 December.
+
+- [x] Dana: collect the three most frequent support questions.
+
+## Budget
+
+| Tool | Cost per year | Owner |
+| :--- | ---: | :--- |
+| Design tool | USD 1,200 | Chen |
+| Analytics tool | USD 850 | Chen |
+
+> [!warning] Risk
+> Refreshing the setup page can count one workspace twice. The pilot waits until the fix is verified.
+
+##> Raw notes
+	Ada: drop-off is highest on the invite step, about one in three new workspaces stop there.
+	
+	Chen: renewal is cheaper than switching; both vendors keep this year's price.
+	
+	Dana: support asks most about moving notes between workspaces.
+
+Next sync: 21 December 2026, same time.

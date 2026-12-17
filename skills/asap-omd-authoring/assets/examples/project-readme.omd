@@ -1,0 +1,86 @@
+---
+icon: "🧭"
+title: "Atlas CLI"
+---
+
+Atlas publishes a folder of Markdown notes as a static website. This page is for people who install and run Atlas; if you want to change its code, start at **Contributing**.
+
+> [!info] Requirements
+> Node 20 or later and Git 2.40 or later, on macOS, Linux or Windows.
+
+## Quick start
+
+1. Install Atlas from npm.
+
+1. Create a config file in your notes folder.
+
+1. Build the site and preview it on your machine.
+
+```bash
+npm install --global atlas-cli
+atlas init
+atlas build --serve
+```
+
+Open `http://localhost:8080` to see the site. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop the preview.
+
+## What it does
+
+:::columns {layout=grid cols=3}
+:::column
+### Fast rebuilds
+
+Only the notes that changed since the last build are rendered again.
+:::
+
+:::column
+### Your folder stays yours
+
+Atlas reads the notes and never rewrites them, so they stay valid in any editor.
+:::
+
+:::column
+### Links that hold
+
+A link to a renamed note is reported at build time instead of breaking on the site.
+:::
+:::
+
+## Configuration
+
+Atlas reads `atlas.json` from the folder you run it in.
+
+```json
+{
+  "title": "Field notes",
+  "output": "public",
+  "drafts": false
+}
+```
+
+| Key | Type | Default | Meaning |
+| :--- | :---: | :---: | :--- |
+| `title` | text | folder name | Shown in the browser tab and the site header |
+| `output` | path | `public` | Where the built site is written |
+| `drafts` | true or false | `false` | Publish notes whose name starts with `_` |
+
+> [!warning] The output folder is replaced on every build
+> Atlas deletes everything inside `output` before it writes the new site. Never point it at a folder that holds anything else.
+
+## Frequently asked
+
+> [>] Can I host the site on GitHub Pages?
+	Yes. Set `output` to `docs`, commit the folder, and choose **docs** as the Pages source.
+
+> [>] Does Atlas support images?
+	Yes. Images next to a note are copied to the site with the note and keep their relative paths.
+
+## Contributing
+
+- Read the open issues labelled **good first issue** before you start.
+
+- Run `npm test` and `npm run lint` before you open a pull request.
+
+- Describe what changed and why in the first line of the pull request.
+
+Atlas is released under the MIT licence.

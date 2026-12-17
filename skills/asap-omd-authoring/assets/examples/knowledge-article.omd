@@ -1,0 +1,64 @@
+---
+icon: "📐"
+title: "The quadratic formula"
+---
+
+The quadratic formula gives the solutions of any equation of the form $ax^2 + bx + c = 0$ with $a \neq 0$. This article shows where it comes from, one worked example, and the mistakes students make most often.
+
+## The formula
+
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+
+The part under the square root, $b^2 - 4ac$, is called the discriminant. It tells you how many real solutions there are before you compute them.
+
+| Discriminant | Real solutions |
+| :--- | :--- |
+| greater than 0 | two different solutions |
+| equal to 0 | one repeated solution |
+| less than 0 | none (two complex solutions) |
+
+## Worked example
+
+Solve $2x^2 - 4x - 6 = 0$. Here $a = 2$, $b = -4$ and $c = -6$.
+
+1. Compute the discriminant: $(-4)^2 - 4 \cdot 2 \cdot (-6) = 64$.
+
+1. Take its square root: $\sqrt{64} = 8$.
+
+1. Apply the formula: $x = (4 \pm 8) / 4$, so $x = 3$ or $x = -1$.
+
+> [!tip] Check your answer
+> Put each solution back into the equation. Both $2 \cdot 9 - 12 - 6$ and $2 + 4 - 6$ give 0.
+
+## In Python
+
+```python
+import cmath
+
+def solve_quadratic(a: float, b: float, c: float) -> tuple[complex, complex]:
+    """Return both roots of a*x**2 + b*x + c = 0 (a must not be 0)."""
+    if a == 0:
+        raise ValueError("a must not be 0: the equation is linear")
+    root = cmath.sqrt(b * b - 4 * a * c)
+    return (-b + root) / (2 * a), (-b - root) / (2 * a)
+```
+
+## Common mistakes
+
+- Sign errors with $b$:
+
+  - Forgetting that $-b$ is positive when $b$ is negative.
+
+  - Writing $-b^2$ where the formula needs $(-b)^2$.
+
+- Dividing only the square root by $2a$ instead of the whole numerator.
+
+- Reading $a$, $b$ and $c$ before the equation is in standard form.
+
+## What the graph shows
+
+![A parabola that crosses the x-axis at x = -1 and x = 3](https://example.com/parabola.png "The solutions are where the parabola crosses the x-axis.")
+
+> The formula is completing the square once, in general, so that you never have to do it again. — *Algebra and Trigonometry*, chapter 2

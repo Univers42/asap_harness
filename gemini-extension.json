@@ -1,0 +1,6 @@
+{
+  "name": "asap-harness",
+  "version": "0.1.0",
+  "description": "Agent skills and routing index for ASAP (osionos): authoring .omd pages, blocks, databases, automation, and configuration.",
+  "contextFileName": "ASAP.md"
+}

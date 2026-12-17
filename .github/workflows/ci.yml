@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate skills and manifest versions
+        run: node tools/validate-skills.mjs
+
+      - name: Run validator self-test
+        run: node tools/validate-skills.mjs --self-test
+
+      - name: Run public hygiene check
+        run: bash tools/hygiene.sh
+
+      - name: Run hygiene self-test
+        run: bash tools/hygiene.sh --self-test
+
+      - name: Lint self-test
+        run: node skills/asap-omd-authoring/scripts/omd-lint.mjs --self-test
+
+      - name: Index installer self-test
+        run: node skills/asap/scripts/install-index.mjs --self-test
+
+      - name: Lint example .omd files
+        run: node skills/asap-omd-authoring/scripts/omd-lint.mjs skills/asap-omd-authoring/assets/examples/*.omd
+
+      - name: Check AGENTS.md routing index
+        run: |
+          node skills/asap/scripts/install-index.mjs --check --file AGENTS.md
+          node skills/asap/scripts/install-index.mjs --check --file ASAP.md
+
+      - name: Validate skills with skills-ref
+        run: |
+          python3 -m pip install --quiet pipx
+          for dir in skills/*/; do
+            pipx run --spec skills-ref==0.1.1 skills-ref validate "$dir"
+          done

@@ -1,0 +1,35 @@
+Convert this GitHub README into an ASAP page, keeping all of its information:
+
+<p align="center"><img src="https://example.com/logo.png" width="120"></p>
+
+# rivet
+
+[![build](https://example.com/badge-build.svg)](https://example.com/ci) [![license](https://example.com/badge-mit.svg)](https://example.com/license)
+
+> [!NOTE]
+> rivet 2.0 drops support for Python 3.9.
+
+rivet pins and audits Python dependencies.[^1]
+
+## Install
+```
+pip install rivet
+```
+
+<details>
+<summary>Install from source</summary>
+
+```
+git clone https://example.com/rivet.git && cd rivet && pip install -e .
+```
+</details>
+
+## Pricing
+Free for open source. Teams: $8 per seat per month, or $80 per seat per year.
+
+| Command | What it does |
+|---|---|
+| `rivet lock` | writes `rivet.lock` |
+| `rivet audit` | checks for known vulnerabilities |
+
+[^1]: Audits use the public advisory database, refreshed daily.
