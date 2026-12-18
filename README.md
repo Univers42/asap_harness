@@ -75,8 +75,11 @@ On five page-writing tasks across five AI CLIs, pages written without the harnes
 osionos codec 2 times in 12. With the skills, 29 of 29 passed, including the 11 runs of the two tasks
 written after the skill. Run again through Microsoft's [Waza](https://github.com/microsoft/waza) on
 the Copilot SDK, the skills took page files from 0/5 to 5/5 and answers to ASAP questions from 4/10 to
-10/10, and Copilot loaded the right skill for 22 of 22 requests. Method, every run and the limits:
+10/10, and Copilot loaded the right skill for 22 of 22 requests. Charts, Waza output and in-app
+screenshots: [docs/RESULTS.md](docs/RESULTS.md). Method, every run and the limits:
 [evals/README.md](evals/README.md).
+
+![Pass rates with and without the skills](docs/images/scores.png)
 
 ## What it does not do
 
